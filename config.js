@@ -1,15 +1,29 @@
 const config = {
+  // ============================================
+  // rp Roxy (Rose Park Proxy) Configuration
+  // ============================================
+
   // Authentication
-  // Enable password protection and configure authorized users.
-  challenge: false,
+  // Set challenge to true to require a password.
+  // Change the username/password below to whatever you want.
+  challenge: true,
   users: {
-    interstellar: "password",
+    // Format: username: "password"
+    // You can add multiple users.
+    roxy: "changeme",
+    // Example extra user:
+    // titan: "anotherpassword",
   },
 
   // Blocked Domains
   // Block access to specified domains and their subdomains.
   // Use hostnames only, without protocols or paths.
-  blockedSites: ["googletagmanager.com", "amazon-adsystem.com", "doubleclick.net", "analytics.google.com"],
+  blockedSites: [
+    "googletagmanager.com",
+    "amazon-adsystem.com",
+    "doubleclick.net",
+    "analytics.google.com",
+  ],
 
   // DNS Filtering
   // Configure DNS-based content filtering and privacy protection.
@@ -26,16 +40,16 @@ const config = {
     enabled: true,
   },
 
-  // Masqr
-  // Restrict access to Interstellar using decoy pages and typed trigger phrases.
+  // Masqr (Advanced Cloaking)
+  // Restrict access using decoy pages and typed trigger phrases.
+  // Leave disabled for now — we can turn this on later if needed.
   masqr: {
     enabled: false,
-    // Choose a built-in page. Per-cloak triggers override the shared trigger below.
     decoy: "/default/",
     trigger: "james123", // Shared phrase. Enter it anywhere on the decoy page to unlock.
     searchTrigger: "interstellar", // Search-box phrase, separate from the typed trigger.
     cloaks: {
-      default: { trigger: null }, // null inherits masqr.trigger; set a string to override it.
+      default: { trigger: null },
       nginx: { trigger: null },
       "apache2-ubuntu": { trigger: null },
       "vercel-paused": { trigger: null },
@@ -48,14 +62,8 @@ const config = {
     },
     secureCookie: true,
     sessionDays: 30,
-    decoyOnly: false, // Only enable Masqr on hosts with configured decoys.
+    decoyOnly: false,
 
-    // Named decoy folders can serve several domains. For example,
-    // static/decoy/pinkmath/domains.json can contain
-    // ["pinkmath.com", "pinkmath.org", "pinkmath.edu"].
-
-    // Domain-Specific Triggers
-    // A site's trigger overrides its cloak trigger. searchTrigger keeps the search-box unlock separate.
     sites: [
       { name: "example1", tlds: ["org", "com", "net"], searchTrigger: "example1" },
       { name: "interstellar", tlds: ["com", "net", "xyz"], searchTrigger: "interstellar2" },
