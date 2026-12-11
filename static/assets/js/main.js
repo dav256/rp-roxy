@@ -103,7 +103,6 @@
     const isLightTheme = ["light", "cream", "parchment", "latte"].includes(themeId);
     const navLogo = document.getElementById("nav-logo");
     if (navLogo) {
-      // rp Roxy logo
       navLogo.src = "/assets/media/favicon/rp%20proxy.png";
     }
   }
@@ -383,8 +382,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(script);
   }
 
-  // The AdSense account is tied to gointerstellar.app, so forks and mirrors must not serve
-  // it. The tabs page never carried the loader either.
   if (window.location.hostname === "gointerstellar.app" && !document.getElementById("frame-container")) {
     const ads = document.createElement("script");
     ads.async = true;
@@ -409,8 +406,5 @@ document.addEventListener("DOMContentLoaded", () => {
     nav.innerHTML = html;
   }
 
-  // Favicon and Name Logic.
-  const icon = document.getElementById("tab-favicon");
-  const title = document.getElementById("page-title");
-  // rest of the original file continues below...
+  // Favicon and Name Logic continues in original file...
 });
