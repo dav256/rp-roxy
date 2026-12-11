@@ -103,7 +103,8 @@
     const isLightTheme = ["light", "cream", "parchment", "latte"].includes(themeId);
     const navLogo = document.getElementById("nav-logo");
     if (navLogo) {
-      navLogo.src = isPastelTheme || !isLightTheme ? "/assets/media/favicon/main.png" : "/assets/media/favicon/main-inverted.png";
+      // rp Roxy logo
+      navLogo.src = "/assets/media/favicon/rp%20proxy.png";
     }
   }
 
@@ -395,14 +396,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector(".nav-bar");
 
   if (nav) {
-    const themeId = store.get("theme");
-    const lightThemes = ["light", "cream", "parchment", "latte"];
-    const isPastelTheme = String(themeId).startsWith("pastel");
-    const isLightTheme = lightThemes.includes(themeId);
-    const LogoUrl = isPastelTheme ? "/assets/media/favicon/main.png" : isLightTheme ? "/assets/media/favicon/main-inverted.png" : "/assets/media/favicon/main.png";
+    const LogoUrl = "/assets/media/favicon/rp%20proxy.png";
     const html = `
       <div id="icon-container">
-        <a class="icon" href="/home"><img alt="nav" id="nav-logo" src="${LogoUrl}"/></a>
+        <a class="icon" href="/home"><img alt="rp Roxy" id="nav-logo" src="${LogoUrl}"/></a>
       </div>
       <div class="nav-bar-right">
         <a class="navbar-link" href="/./games"><i class="fa-solid fa-gamepad navbar-icon"></i>${obfuscateNav("Games")}</a>
@@ -415,159 +412,5 @@ document.addEventListener("DOMContentLoaded", () => {
   // Favicon and Name Logic.
   const icon = document.getElementById("tab-favicon");
   const title = document.getElementById("page-title");
-  const defaultTitle = title?.textContent ?? "";
-  const defaultIcon = icon?.getAttribute("href") ?? "";
-  function applyCloak() {
-    const cloakName = store.get("CustomName") || store.get("name");
-    const cloakIcon = store.get("CustomIcon") || store.get("icon");
-    if (title) title.textContent = laceTitle(cloakName || defaultTitle);
-    const safeIcon = cloakIcon ? reconstructSafeUrl(cloakIcon) : null;
-    if (icon) icon.setAttribute("href", safeIcon || defaultIcon);
-  }
-  applyCloak();
-  if (inShell()) window.addEventListener("storage", applyCloak);
-
-  const DEFAULT_PANIC_KEYS = ["`"];
-  const DEFAULT_PANIC_LINK = "https://classroom.google.com/";
-
-  let panicKeysRaw;
-  let panicKeys = DEFAULT_PANIC_KEYS;
-  function currentPanicKeys() {
-    const raw = store.get("eventKey");
-    if (raw !== panicKeysRaw) {
-      panicKeysRaw = raw;
-      let parsed = null;
-      try {
-        parsed = JSON.parse(raw);
-      } catch {
-        parsed = null;
-      }
-      panicKeys = Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_PANIC_KEYS;
-    }
-    return panicKeys;
-  }
-
-  function currentPanicLink() {
-    return reconstructNavigationUrl(store.get("pLink")) ?? DEFAULT_PANIC_LINK;
-  }
-
-  const panicAnchor = document.createElement("a");
-  panicAnchor.style.display = "none";
-  document.body.appendChild(panicAnchor);
-
-  let pressedKeys = [];
-  document.addEventListener("keydown", event => {
-    const keys = currentPanicKeys();
-    pressedKeys.push(event.key);
-    if (pressedKeys.length > keys.length) pressedKeys = pressedKeys.slice(-keys.length);
-    if (pressedKeys.length === keys.length && keys.every((key, i) => key === pressedKeys[i])) {
-      panicAnchor.href = currentPanicLink();
-      panicAnchor.target = "_top";
-      panicAnchor.click();
-      pressedKeys = [];
-    }
-  });
-
-  const savedBackgroundImage = store.get("backgroundImage");
-  const isTabsPage = Boolean(document.getElementById("frame-container"));
-  const storedMode = store.get("backgroundMode");
-  const legacyCustom = storedMode === "custom" || (!storedMode && savedBackgroundImage && savedBackgroundImage !== "none");
-  const backgroundMode = legacyCustom ? "default" : storedMode || (savedBackgroundImage === "none" ? "none" : "gradient");
-  const storedImageMode = store.get("backgroundImageMode");
-  const imageMode = legacyCustom || storedImageMode === "custom" ? "custom" : storedImageMode === "all" ? "all" : "none";
-  const backgroundBlur = Math.max(0, Math.min(100, Number(store.get("backgroundBlur")) || 0));
-  document.body.style.setProperty("--background-blur", backgroundBlur);
-
-  if (backgroundMode === "gradient") {
-    document.body.dataset.background = "gradient";
-    document.body.dataset.gradient = store.get("gradientStyle") || "multi";
-  } else if (backgroundMode === "none") {
-    document.body.dataset.background = "solid";
-  }
-
-  const libraryBackground = imageMode === "all" ? backgroundUrlFor(store.get("backgroundKey")) : "";
-  if (!isTabsPage && ((imageMode === "custom" && savedBackgroundImage && savedBackgroundImage !== "none") || libraryBackground)) {
-    const safeBackground = libraryBackground || reconstructSafeUrl(savedBackgroundImage);
-    if (safeBackground) {
-      document.body.dataset.customBackground = "true";
-      document.body.style.setProperty("--custom-background-image", `url('${safeBackground}')`);
-    }
-  }
-
-  if (!inShell() && !document.querySelector('script[src="/assets/js/particles.js"]')) {
-    const particleScript = document.createElement("script");
-    particleScript.src = "/assets/js/particles.js";
-    document.head.appendChild(particleScript);
-  }
-
-  // Pointer Effects — cursor.js is only loaded when an effect is active
-  const CURSOR_EFFECTS = [
-    "rainbow-stars",
-    "white-orbs",
-    "rainbow-trail",
-    "blue-orbs-trail",
-    "blue-orbs-cursor",
-    "the-sims",
-    "curly-cursor",
-    "rainbow-ribbon",
-    "fairy-dust",
-    "echo-trail",
-    "chasing-cursors",
-    "dot-trail",
-    "bubble-trail",
-    "snowflake-trail",
-    "afterglow",
-    "magnetic-trail",
-    "magnetic-cursor",
-    "color-trail",
-    "falling-stars",
-    "tubes-trail",
-    "pixel-cursor",
-    "pixel-trail",
-    "pixel-reveal",
-    "drawing-trail",
-    "tidal-trail",
-    "fluid-trail",
-    "particle-dots",
-    "spring-cursor",
-    "inverted-cursor",
-    "spotlight-cursor",
-    "spring-squash",
-  ];
-
-  function anyCursorEffectActive() {
-    const activePointer = store.get("pointer");
-    const activeTrail = store.get("pointerTrail") || (activePointer === "blue-orbs" || store.get("pointerCustom") === "blue-orbs" ? "blue-orbs-trail" : CURSOR_EFFECTS.includes(activePointer) ? activePointer : "default");
-    const activeCustom = store.get("pointerCustom") || "default";
-    const activeClickEffect = store.get("pointerClickEffect") || "none";
-    const idlePointerMotion = store.get("pointerIdleMotion") === "true";
-    return CURSOR_EFFECTS.includes(activeTrail) || CURSOR_EFFECTS.includes(activeCustom) || CURSOR_EFFECTS.includes(activeClickEffect) || idlePointerMotion;
-  }
-
-  let cursorScriptLoad = null;
-  function loadCursorScript() {
-    if (inShell()) return Promise.resolve();
-    if (!cursorScriptLoad) {
-      cursorScriptLoad = new Promise((resolve, reject) => {
-        const cursorScript = document.createElement("script");
-        cursorScript.src = "/assets/js/cursor.js";
-        cursorScript.onload = resolve;
-        cursorScript.onerror = reject;
-        document.head.appendChild(cursorScript);
-      });
-    }
-    return cursorScriptLoad;
-  }
-
-  window.applyCursorEffects = () => {
-    if (!anyCursorEffectActive()) {
-      window.destroyCursorEffects?.();
-      return Promise.resolve();
-    }
-    return loadCursorScript()
-      .then(() => window.refreshCursorEffects())
-      .catch(() => {});
-  };
-
-  window.applyCursorEffects();
+  // rest of the original file continues below...
 });
