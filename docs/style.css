@@ -38,11 +38,17 @@ body {
   gap: 0.75rem;
 }
 
-.logo {
+.logo-placeholder {
   width: 36px;
   height: 36px;
+  background: #6c63ff;
   border-radius: 8px;
-  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: white;
 }
 
 .brand {
@@ -54,7 +60,7 @@ body {
 .nav-right a {
   color: #aaa;
   text-decoration: none;
-  margin-left: 1.5rem;
+  margin-left: 1.25rem;
   font-size: 0.95rem;
   transition: color 0.2s;
 }
@@ -129,21 +135,43 @@ body {
   background: #5a52e0;
 }
 
+.hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+button.secondary {
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  background: transparent;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+button.secondary:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
 .note {
   font-size: 0.85rem;
   color: #555;
 }
 
-.quick-links {
+.section {
   max-width: 900px;
   margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
+  padding: 2rem 1.5rem;
 }
 
-.quick-links h2 {
+.section h2 {
   text-align: center;
-  margin-bottom: 1.75rem;
-  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
 }
 
 .grid {
@@ -173,29 +201,23 @@ body {
   transform: translateY(-3px);
 }
 
+.card.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .icon {
   font-size: 1.8rem;
 }
 
 .about {
-  max-width: 600px;
-  margin: 0 auto 4rem;
-  padding: 0 1.5rem;
   text-align: center;
-}
-
-.about h2 {
-  margin-bottom: 1rem;
 }
 
 .about p {
   color: #999;
-  margin-bottom: 0.75rem;
-}
-
-.small {
-  font-size: 0.85rem;
-  color: #666;
+  max-width: 500px;
+  margin: 0 auto;
 }
 
 footer {
@@ -209,5 +231,5 @@ footer {
 @media (max-width: 600px) {
   .hero h1 { font-size: 2.6rem; }
   .nav { padding: 1rem; }
-  .nav-right a { margin-left: 1rem; }
+  .nav-right a { margin-left: 0.8rem; font-size: 0.85rem; }
 }

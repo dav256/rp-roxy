@@ -8,12 +8,19 @@ function go() {
   }
 
   alert(
-    "This is the static demo.\n\nIn the full rp Roxy version, this would open the site through the proxy.\n\nYou typed: " + value
+    "Static demo mode.\n\nIn the full rp Roxy proxy this would load:\n" + value
   );
 }
 
-document.getElementById("urlInput").addEventListener("keydown", function (e) {
-  if (e.key === "Enter") {
-    go();
-  }
-});
+function goLink(url) {
+  alert(
+    "Static demo mode.\n\nIn the full rp Roxy proxy this would open:\n" + url
+  );
+}
+
+const input = document.getElementById("urlInput");
+if (input) {
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") go();
+  });
+}
