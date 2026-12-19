@@ -3,303 +3,253 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rp Roxy</title>
+  <title>rp Roxy • Rose Park</title>
   <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-:root {
-  --bg: #0b0b0f;
-  --card: #14141a;
-  --border: rgba(255,255,255,0.08);
-  --text: #f1f1f5;
-  --muted: #8b8b9a;
-  --accent: #7c6cff;
-  --accent-hover: #6a5af0;
-}
+    :root {
+      --red: #c8102e;
+      --blue: #0033a0;
+      --blue-light: #1a4db5;
+      --white: #ffffff;
+      --off-white: #f7f8fa;
+      --dark: #0f1117;
+      --card: #161922;
+      --border: rgba(255,255,255,0.1);
+      --muted: #9ca3af;
+    }
 
-body {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  line-height: 1.5;
-}
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
 
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.75rem;
-  background: rgba(11,11,15,0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.5rem;
+      background: rgba(15,17,23,0.9);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
 
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 700;
-  font-size: 1.1rem;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
 
-.logo {
-  width: 32px;
-  height: 32px;
-  background: var(--accent);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.75rem;
-  font-weight: 800;
-}
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--red), var(--blue));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
 
-.nav-links a {
-  color: var(--muted);
-  text-decoration: none;
-  margin-left: 1.4rem;
-  font-size: 0.9rem;
-  transition: color 0.15s;
-}
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.9rem;
+    }
+    .nav-links a:hover { color: var(--white); }
 
-.nav-links a:hover {
-  color: var(--text);
-}
+    .hero {
+      text-align: center;
+      padding: 3.5rem 1.25rem 2.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
 
-.hero {
-  text-align: center;
-  padding: 4.5rem 1.25rem 3rem;
-  max-width: 640px;
-  margin: 0 auto;
-}
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 0.35rem;
+    }
 
-.hero h1 {
-  font-size: 3.2rem;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  margin-bottom: 0.3rem;
-  background: linear-gradient(135deg, #fff 30%, #a89bff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+    .hero h1 span.red { color: var(--red); }
+    .hero h1 span.blue { color: #5b8def; }
 
-.tagline {
-  color: var(--muted);
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-}
+    .tagline {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
 
-.search-container {
-  display: flex;
-  align-items: center;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 0.35rem 0.35rem 0.35rem 1rem;
-  max-width: 520px;
-  margin: 0 auto 1.5rem;
-  transition: border-color 0.2s;
-}
+    .search-wrap {
+      display: flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 480px;
+      margin: 0 auto 1.25rem;
+    }
 
-.search-container:focus-within {
-  border-color: var(--accent);
-}
+    .search-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--white);
+      padding: 0.85rem 1rem;
+      font-size: 0.95rem;
+    }
 
-.search-container input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: var(--text);
-  font-size: 1rem;
-  padding: 0.7rem 0.5rem;
-}
+    .search-wrap input::placeholder { color: #555; }
 
-.search-container input::placeholder {
-  color: #555;
-}
+    .search-wrap button {
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 0 1.3rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .search-wrap button:hover { background: #a80d26; }
 
-#goBtn {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  border: none;
-  background: var(--accent);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.15s;
-}
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-content: center;
+    }
 
-#goBtn:hover {
-  background: var(--accent-hover);
-}
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .pill:hover {
+      border-color: var(--red);
+      color: var(--white);
+    }
 
-.quick-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-}
+    .section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2rem;
+    }
 
-.pill {
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: all 0.15s;
-}
+    .section h2 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-.pill:hover {
-  color: var(--text);
-  border-color: rgba(124,108,255,0.4);
-  background: rgba(124,108,255,0.1);
-}
+    .section h2::before {
+      content: "";
+      width: 4px;
+      height: 1.1rem;
+      background: var(--red);
+      border-radius: 2px;
+    }
 
-.panel {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 2.5rem;
-}
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 0.75rem;
+    }
 
-.panel h2 {
-  font-size: 1.25rem;
-  margin-bottom: 1.1rem;
-  font-weight: 600;
-}
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 0.6rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .card:hover {
+      border-color: rgba(200,16,46,0.5);
+      transform: translateY(-2px);
+    }
 
-.app-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 0.85rem;
-}
+    .card .icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
 
-.app-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.2rem 0.75rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-  cursor: pointer;
-  transition: all 0.15s;
-  text-align: center;
-}
+    .card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
 
-.app-card:hover {
-  border-color: rgba(124,108,255,0.45);
-  transform: translateY(-2px);
-  background: #1a1a22;
-}
+    .card.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
 
-.app-card.muted {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #444;
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
 
-.app-card.muted:hover {
-  transform: none;
-  border-color: var(--border);
-  background: var(--card);
-}
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,17,23,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.8rem;
+      z-index: 999;
+    }
+    .loader.on { display: flex; }
+    .spin {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(255,255,255,0.1);
+      border-top-color: var(--red);
+      border-radius: 50%;
+      animation: s 0.65s linear infinite;
+    }
+    @keyframes s { to { transform: rotate(360deg); } }
+    .loader p { color: var(--muted); font-size: 0.85rem; }
 
-.app-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.06);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-}
-
-.app-card span {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.hint {
-  text-align: center;
-  color: #555;
-  font-size: 0.8rem;
-  margin-top: 1rem;
-}
-
-footer {
-  text-align: center;
-  padding: 2rem;
-  color: #444;
-  font-size: 0.85rem;
-  border-top: 1px solid var(--border);
-}
-
-.loader-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(11, 11, 15, 0.85);
-  backdrop-filter: blur(6px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.loader-overlay.active {
-  display: flex;
-}
-
-.spinner {
-  width: 42px;
-  height: 42px;
-  border: 3px solid rgba(255,255,255,0.12);
-  border-top-color: #7c6cff;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-}
-
-.loader-text {
-  color: #8b8b9a;
-  font-size: 0.9rem;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-@media (max-width: 600px) {
-  .hero h1 { font-size: 2.4rem; }
-  .nav-links a { margin-left: 0.9rem; font-size: 0.85rem; }
-  .navbar { padding: 0.85rem 1rem; }
-}
+    @media (max-width: 500px) {
+      .hero h1 { font-size: 2.2rem; }
+      .nav-links a { margin-left: 0.8rem; font-size: 0.82rem; }
+    }
   </style>
 </head>
 <body>
-  <div class="loader-overlay" id="loader">
-    <div class="spinner"></div>
-    <div class="loader-text">Loading...</div>
+  <div class="loader" id="loader">
+    <div class="spin"></div>
+    <p>Loading...</p>
   </div>
 
-  <nav class="navbar">
-    <div class="nav-brand">
-      <span class="logo">RP</span>
+  <nav class="nav">
+    <div class="brand">
+      <div class="brand-logo">RP</div>
       <span>rp Roxy</span>
     </div>
     <div class="nav-links">
@@ -310,113 +260,62 @@ footer {
     </div>
   </nav>
 
-  <main>
-    <section class="hero">
-      <h1>rp Roxy</h1>
-      <p class="tagline">Rose Park Proxy</p>
+  <section class="hero">
+    <h1><span class="red">rp</span> <span class="blue">Roxy</span></h1>
+    <p class="tagline">Rose Park Proxy</p>
 
-      <div class="search-container">
-        <input type="text" id="urlInput" placeholder="Search the web or enter a URL" autocomplete="off" />
-        <button id="goBtn" onclick="go()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-          </svg>
-        </button>
-      </div>
+    <div class="search-wrap">
+      <input type="text" id="urlInput" placeholder="Search or enter a URL..." />
+      <button onclick="go()">Go</button>
+    </div>
 
-      <div class="quick-row">
-        <button class="pill" onclick="goLink('https://youtube.com')">YouTube</button>
-        <button class="pill" onclick="goLink('https://discord.com')">Discord</button>
-        <button class="pill" onclick="goLink('https://roblox.com')">Roblox</button>
-        <button class="pill" onclick="goLink('https://google.com')">Google</button>
-        <button class="pill" onclick="goLink('https://spotify.com')">Spotify</button>
-      </div>
-    </section>
+    <div class="pills">
+      <button class="pill" onclick="goLink('https://youtube.com')">YouTube</button>
+      <button class="pill" onclick="goLink('https://discord.com')">Discord</button>
+      <button class="pill" onclick="goLink('https://roblox.com')">Roblox</button>
+      <button class="pill" onclick="goLink('https://google.com')">Google</button>
+      <button class="pill" onclick="goLink('https://spotify.com')">Spotify</button>
+    </div>
+  </section>
 
-    <section id="apps" class="panel">
-      <h2>Apps</h2>
-      <div class="app-grid">
-        <div class="app-card" onclick="goLink('https://youtube.com')">
-          <div class="app-icon">▶</div>
-          <span>YouTube</span>
-        </div>
-        <div class="app-card" onclick="goLink('https://discord.com')">
-          <div class="app-icon">💬</div>
-          <span>Discord</span>
-        </div>
-        <div class="app-card" onclick="goLink('https://spotify.com')">
-          <div class="app-icon">🎵</div>
-          <span>Spotify</span>
-        </div>
-        <div class="app-card" onclick="goLink('https://twitch.tv')">
-          <div class="app-icon">📺</div>
-          <span>Twitch</span>
-        </div>
-        <div class="app-card" onclick="goLink('https://reddit.com')">
-          <div class="app-icon">🟠</div>
-          <span>Reddit</span>
-        </div>
-        <div class="app-card" onclick="goLink('https://tiktok.com')">
-          <div class="app-icon">📱</div>
-          <span>TikTok</span>
-        </div>
-      </div>
-    </section>
+  <section class="section" id="apps">
+    <h2>Apps</h2>
+    <div class="grid">
+      <div class="card" onclick="goLink('https://youtube.com')"><div class="icon">▶</div><span>YouTube</span></div>
+      <div class="card" onclick="goLink('https://discord.com')"><div class="icon">💬</div><span>Discord</span></div>
+      <div class="card" onclick="goLink('https://spotify.com')"><div class="icon">🎵</div><span>Spotify</span></div>
+      <div class="card" onclick="goLink('https://twitch.tv')"><div class="icon">📺</div><span>Twitch</span></div>
+      <div class="card" onclick="goLink('https://reddit.com')"><div class="icon">🟠</div><span>Reddit</span></div>
+      <div class="card" onclick="goLink('https://tiktok.com')"><div class="icon">📱</div><span>TikTok</span></div>
+    </div>
+  </section>
 
-    <section id="games" class="panel">
-      <h2>Games</h2>
-      <div class="app-grid">
-        <div class="app-card muted">
-          <div class="app-icon">🎯</div>
-          <span>Now.gg</span>
-        </div>
-        <div class="app-card muted">
-          <div class="app-icon">☁️</div>
-          <span>GeForce NOW</span>
-        </div>
-        <div class="app-card muted">
-          <div class="app-icon">🕹️</div>
-          <span>Emulator</span>
-        </div>
-        <div class="app-card muted">
-          <div class="app-icon">🎮</div>
-          <span>1v1.lol</span>
-        </div>
-      </div>
-      <p class="hint">Games require the full proxy version</p>
-    </section>
-  </main>
+  <section class="section" id="games">
+    <h2>Games</h2>
+    <div class="grid">
+      <div class="card disabled"><div class="icon">🎯</div><span>Now.gg</span></div>
+      <div class="card disabled"><div class="icon">☁️</div><span>GeForce</span></div>
+      <div class="card disabled"><div class="icon">🕹️</div><span>Emulator</span></div>
+      <div class="card disabled"><div class="icon">🎮</div><span>1v1.lol</span></div>
+    </div>
+  </section>
 
-  <footer>
-    <p>rp Roxy • Rose Park</p>
-  </footer>
+  <footer>rp Roxy • Rose Park</footer>
 
   <script>
-function showLoader(text) {
-  const el = document.getElementById("loader");
-  if (!el) return;
-  const t = el.querySelector(".loader-text");
-  if (t && text) t.textContent = text;
-  el.classList.add("active");
-}
-function hideLoader() {
-  const el = document.getElementById("loader");
-  if (el) el.classList.remove("active");
-}
-function go() {
-  const input = document.getElementById("urlInput");
-  const value = (input ? input.value : "").trim();
-  if (!value) { alert("Please enter a URL or search term"); return; }
-  showLoader("Loading...");
-  setTimeout(() => { hideLoader(); alert("Static demo mode.\n\nIn the full rp Roxy proxy this would load:\n" + value); }, 900);
-}
-function goLink(url) {
-  showLoader("Opening...");
-  setTimeout(() => { hideLoader(); alert("Static demo mode.\n\nIn the full rp Roxy proxy this would open:\n" + url); }, 700);
-}
-document.getElementById("urlInput").addEventListener("keydown", function (e) {
-  if (e.key === "Enter") go();
-});
+    function showL(){ document.getElementById("loader").classList.add("on"); }
+    function hideL(){ document.getElementById("loader").classList.remove("on"); }
+    function go(){
+      const v = document.getElementById("urlInput").value.trim();
+      if(!v){ alert("Enter a URL or search"); return; }
+      showL();
+      setTimeout(()=>{ hideL(); alert("Static demo — full proxy would load:\n"+v); }, 800);
+    }
+    function goLink(u){
+      showL();
+      setTimeout(()=>{ hideL(); alert("Static demo — full proxy would open:\n"+u); }, 600);
+    }
+    document.getElementById("urlInput").addEventListener("keydown", e => { if(e.key==="Enter") go(); });
   </script>
 </body>
 </html>
