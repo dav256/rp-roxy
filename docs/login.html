@@ -3,67 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login | rp Roxy</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Sign In | Rose Park Resources</title>
   <style>
-    .login-box {
-      max-width: 380px;
-      margin: 6rem auto;
-      padding: 2.5rem 2rem;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      text-align: center;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f6f9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
     }
-    .login-box h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-    .login-box p { color: #888; margin-bottom: 1.75rem; font-size: 0.95rem; }
-    .login-box input {
+    .box {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
       width: 100%;
-      padding: 0.9rem 1rem;
-      margin-bottom: 1rem;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.3);
-      color: #fff;
-      font-size: 1rem;
+      max-width: 380px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    .logo {
+      width: 42px;
+      height: 42px;
+      background: #2563eb;
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin: 0 auto 1.25rem;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+      color: #0f172a;
+    }
+    .sub {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      color: #334155;
+    }
+    input {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 1.1rem;
       outline: none;
     }
-    .login-box input:focus { border-color: #6c63ff; }
-    .login-box button {
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    button {
       width: 100%;
-      padding: 0.95rem;
-      border: none;
-      border-radius: 12px;
-      background: #6c63ff;
+      padding: 0.8rem;
+      background: #2563eb;
       color: white;
+      border: none;
+      border-radius: 10px;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
     }
-    .login-box button:hover { background: #5a52e0; }
-    .error { color: #ff6b6b; font-size: 0.9rem; margin-top: 1rem; display: none; }
+    button:hover { background: #1d4ed8; }
+    .error {
+      color: #dc2626;
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 1rem;
+      display: none;
+    }
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      color: #64748b;
+      text-decoration: none;
+    }
+    .back:hover { color: #2563eb; }
   </style>
 </head>
 <body>
-  <div class="bg"></div>
-  <div class="login-box">
-    <h1>rp Roxy</h1>
-    <p>Enter the password to continue</p>
+  <div class="box">
+    <div class="logo">RP</div>
+    <h1>Sign In</h1>
+    <p class="sub">Rose Park Learning Portal</p>
+
+    <label for="user">Username</label>
+    <input type="text" id="user" placeholder="Username" value="roxy" />
+
+    <label for="pass">Password</label>
     <input type="password" id="pass" placeholder="Password" />
-    <button onclick="check()">Unlock</button>
-    <p class="error" id="err">Incorrect password</p>
+
+    <button onclick="check()">Sign In</button>
+    <p class="error" id="err">Incorrect username or password</p>
+    <a class="back" href="index.html">← Back to resources</a>
   </div>
+
   <script>
-    const correct = "changeme";
     function check() {
-      const val = document.getElementById("pass").value;
-      if (val === correct) {
+      const u = document.getElementById("user").value.trim();
+      const p = document.getElementById("pass").value;
+      if (u === "roxy" && p === "changeme") {
         window.location.href = "index.html";
       } else {
         document.getElementById("err").style.display = "block";
       }
     }
-    document.getElementById("pass").addEventListener("keydown", function (e) {
+    document.getElementById("pass").addEventListener("keydown", e => {
       if (e.key === "Enter") check();
     });
   </script>
