@@ -3,78 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rose Park Learning Resources</title>
+  <title>rp Roxy</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
+  <div class="particles"></div>
+
+  <nav class="navbar">
+    <div class="nav-brand">
       <span class="logo">RP</span>
-      <div>
-        <strong>Rose Park Resources</strong>
-        <small>Learning Portal</small>
-      </div>
+      <span>rp Roxy</span>
     </div>
-    <nav>
-      <a href="login.html">Sign In</a>
-      <a href="study.html">Study</a>
-      <a href="math.html">Practice</a>
-    </nav>
-  </header>
+    <div class="nav-links">
+      <a href="login.html">Login</a>
+      <a href="math.html">Cloak</a>
+      <a href="#apps">Apps</a>
+      <a href="#games">Games</a>
+    </div>
+  </nav>
 
   <main>
     <section class="hero">
-      <h1>Student Learning Portal</h1>
-      <p class="subtitle">Quick access to educational tools and study materials</p>
+      <h1>rp Roxy</h1>
+      <p class="tagline">Rose Park Proxy</p>
 
-      <div class="search">
-        <input type="text" id="urlInput" placeholder="Search resources or enter a website..." />
-        <button onclick="go()">Search</button>
+      <div class="search-container">
+        <input type="text" id="urlInput" placeholder="Search the web or enter a URL" autocomplete="off" />
+        <button id="goBtn" onclick="go()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="quick-row">
+        <button class="pill" onclick="goLink('https://youtube.com')">YouTube</button>
+        <button class="pill" onclick="goLink('https://discord.com')">Discord</button>
+        <button class="pill" onclick="goLink('https://roblox.com')">Roblox</button>
+        <button class="pill" onclick="goLink('https://google.com')">Google</button>
+        <button class="pill" onclick="goLink('https://spotify.com')">Spotify</button>
       </div>
     </section>
 
-    <section class="cards">
-      <h2>Quick Access</h2>
-      <div class="grid">
-        <a class="card" href="#" onclick="goLink('https://classroom.google.com')">
-          <h3>Google Classroom</h3>
-          <p>Assignments & classwork</p>
-        </a>
-        <a class="card" href="#" onclick="goLink('https://docs.google.com')">
-          <h3>Google Docs</h3>
-          <p>Documents & writing</p>
-        </a>
-        <a class="card" href="study.html">
-          <h3>Study Hub</h3>
-          <p>Math, science & English</p>
-        </a>
-        <a class="card" href="math.html">
-          <h3>Math Practice</h3>
-          <p>Algebra & problem sets</p>
-        </a>
-        <a class="card" href="#" onclick="goLink('https://khanacademy.org')">
-          <h3>Khan Academy</h3>
-          <p>Video lessons</p>
-        </a>
-        <a class="card" href="#" onclick="goLink('https://youtube.com')">
-          <h3>Educational Videos</h3>
-          <p>Learning channels</p>
-        </a>
+    <section id="apps" class="panel">
+      <h2>Apps</h2>
+      <div class="app-grid">
+        <div class="app-card" onclick="goLink('https://youtube.com')">
+          <div class="app-icon yt">▶</div>
+          <span>YouTube</span>
+        </div>
+        <div class="app-card" onclick="goLink('https://discord.com')">
+          <div class="app-icon disc">💬</div>
+          <span>Discord</span>
+        </div>
+        <div class="app-card" onclick="goLink('https://spotify.com')">
+          <div class="app-icon spot">🎵</div>
+          <span>Spotify</span>
+        </div>
+        <div class="app-card" onclick="goLink('https://twitch.tv')">
+          <div class="app-icon tw">📺</div>
+          <span>Twitch</span>
+        </div>
+        <div class="app-card" onclick="goLink('https://reddit.com')">
+          <div class="app-icon red">🟠</div>
+          <span>Reddit</span>
+        </div>
+        <div class="app-card" onclick="goLink('https://tiktok.com')">
+          <div class="app-icon tt">📱</div>
+          <span>TikTok</span>
+        </div>
       </div>
     </section>
 
-    <section class="info">
-      <h2>About This Portal</h2>
-      <p>
-        This is a student resource page for Rose Park. 
-        Use the search bar above to find educational materials. 
-        Additional tools and cloaking features are available after signing in.
-      </p>
+    <section id="games" class="panel">
+      <h2>Games</h2>
+      <div class="app-grid">
+        <div class="app-card muted">
+          <div class="app-icon">🎯</div>
+          <span>Now.gg</span>
+        </div>
+        <div class="app-card muted">
+          <div class="app-icon">☁️</div>
+          <span>GeForce NOW</span>
+        </div>
+        <div class="app-card muted">
+          <div class="app-icon">🕹️</div>
+          <span>Emulator</span>
+        </div>
+        <div class="app-card muted">
+          <div class="app-icon">🎮</div>
+          <span>1v1.lol</span>
+        </div>
+      </div>
+      <p class="hint">Games require the full proxy version</p>
     </section>
   </main>
 
   <footer>
-    <p>Rose Park Learning Resources</p>
+    <p>rp Roxy • Rose Park</p>
   </footer>
 
   <script src="script.js"></script>
