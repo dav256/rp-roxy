@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rp Roxy | Rose Park Proxy</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="logo.png" type="image/png" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="nav">
+    <div class="nav-left">
+      <img src="logo.png" alt="RP Logo" class="logo" onerror="this.style.display='none'">
+      <span class="brand">rp Roxy</span>
+    </div>
+    <div class="nav-right">
+      <a href="login.html">Login</a>
+      <a href="math.html">Cloak</a>
+      <a href="#quick">Quick Links</a>
+      <a href="#about">About</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>rp Roxy</h1>
+      <p class="tagline">Rose Park Proxy</p>
+      <p class="desc">Clean • Fast • Built for school</p>
+
+      <div class="search-box">
+        <input type="text" id="urlInput" placeholder="Enter a URL or search..." />
+        <button onclick="go()">Go</button>
+      </div>
+
+      <p class="note">Static demo version — full proxy coming soon</p>
+    </section>
+
+    <section id="quick" class="quick-links">
+      <h2>Quick Links</h2>
+      <div class="grid">
+        <a class="card" href="#" onclick="alert('Full proxy required for this link')">
+          <div class="icon">▶</div>
+          <span>YouTube</span>
+        </a>
+        <a class="card" href="#" onclick="alert('Full proxy required for this link')">
+          <div class="icon">💬</div>
+          <span>Discord</span>
+        </a>
+        <a class="card" href="#" onclick="alert('Full proxy required for this link')">
+          <div class="icon">🎮</div>
+          <span>Roblox</span>
+        </a>
+        <a class="card" href="#" onclick="alert('Full proxy required for this link')">
+          <div class="icon">🎵</div>
+          <span>Spotify</span>
+        </a>
+        <a class="card" href="#" onclick="alert('Full proxy required for this link')">
+          <div class="icon">📺</div>
+          <span>Twitch</span>
+        </a>
+        <a class="card" href="#" onclick="alert('Full proxy required for this link')">
+          <div class="icon">📚</div>
+          <span>Google</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About rp Roxy</h2>
+      <p>
+        rp Roxy is a custom proxy built for Rose Park. 
+        This is the static front-end demo. The full working version 
+        will include real proxying, tab cloaking, and more.
+      </p>
+      <p class="small">Password protection & cloaking will be active in the live version.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>rp Roxy • Rose Park Proxy</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

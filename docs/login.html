@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | rp Roxy</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .login-box {
+      max-width: 380px;
+      margin: 6rem auto;
+      padding: 2.5rem 2rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      text-align: center;
+    }
+    .login-box h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .login-box p { color: #888; margin-bottom: 1.75rem; font-size: 0.95rem; }
+    .login-box input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+    .login-box input:focus { border-color: #6c63ff; }
+    .login-box button {
+      width: 100%;
+      padding: 0.95rem;
+      border: none;
+      border-radius: 12px;
+      background: #6c63ff;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .login-box button:hover { background: #5a52e0; }
+    .error { color: #ff6b6b; font-size: 0.9rem; margin-top: 1rem; display: none; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="login-box">
+    <h1>rp Roxy</h1>
+    <p>Enter the password to continue</p>
+    <input type="password" id="pass" placeholder="Password" />
+    <button onclick="check()">Unlock</button>
+    <p class="error" id="err">Incorrect password</p>
+  </div>
+  <script>
+    const correct = "changeme";
+    function check() {
+      const val = document.getElementById("pass").value;
+      if (val === correct) {
+        window.location.href = "index.html";
+      } else {
+        document.getElementById("err").style.display = "block";
+      }
+    }
+    document.getElementById("pass").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") check();
+    });
+  </script>
+</body>
+</html>
